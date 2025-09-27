@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BD EARN MONEY</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- =============================================================== -->
+    <!-- START: MONETAG SCRIPT - আসল কোড যুক্ত করা হয়েছে                      -->
+    <!-- =============================================================== -->
+    <script src='//libtl.com/sdk.js' data-zone='9929528' data-sdk='show_9929528'></script>
+    <!-- =============================================================== -->
+    <!-- END: MONETAG SCRIPT                                             -->
+    <!-- =============================================================== -->
+    
+    <style>
+        /* --- Global Styles --- */
+        :root {
+            --primary-bg: #1e1e1e;
+            --secondary-bg: #2c2c2c;
+            --body-bg: #121212;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent-blue: #007bff;
+            --accent-green: #28a745;
+            --border-color: #3a3a3a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--body-bg);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Main App Container --- */
+        .app-container {
+            width: 100%;
+            max-width: 480px; /* Simulates a mobile screen */
+            height: 100vh;
+            max-height: 900px; /* Simulates a mobile screen */
+            background-color: var(--primary-bg);
+            display: flex;
+            flex-direction: column;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- Header --- */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: var(--secondary-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header .avatar {
+            width: 50px;
+            height: 50px;
+            background-color: #00bcd4;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .header .user-info .name {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .header .user-info .name .verified-badge {
+            color: var(--accent-blue);
+            font-size: 16px;
+            margin-left: 5px;
+        }
+
+        .header .user-info .balance {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .header .balance-icon {
+            color: #ffd700;
+            margin-left: 5px;
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        /* --- Screen Styling --- */
+        .screen {
+            display: none; /* Hide all screens by default */
+        }
+        .screen.active {
+            display: block; /* Show only the active screen */
+        }
+
+        /* --- Card Styling --- */
+        .card {
+            background-color: var(--secondary-bg);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* --- Dashboard Specific --- */
+        .stats-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-box {
+            flex: 1;
+            background-color: var(--secondary-bg);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .stat-box .value {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .stat-box .label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .referral-link-container {
+            background-color: var(--primary-bg);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: left;
+            word-break: break-all;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: var(--accent-green);
+            color: white;
+        }
+
+        /* --- Tasks & Support Screen --- */
+        .task-card .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        .task-card .icon.video { color: var(--accent-blue); }
+        .task-card .icon.telegram { color: #2AABEE; }
+        .task-card .icon.youtube { color: #FF0000; }
+        .task-card .icon.play { color: var(--accent-blue); font-size: 50px; }
+
+        .reward-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 15px;
+        }
+
+        /* --- Withdraw Screen --- */
+        .withdraw-notice {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .form-group input, .form-group .select-field {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+        .form-group .select-field {
+            cursor: pointer;
+        }
+
+        /* --- Bottom Navigation --- */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            background-color: var(--secondary-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 10px 0;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border: none;
+            background: none;
+            flex: 1;
+            padding: 5px 0;
+            transition: color 0.2s;
+        }
+        .nav-item:hover, .nav-item.active {
+            color: var(--accent-blue);
+        }
+        .nav-item i {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        .nav-item span {
+            font-size: 12px;
+        }
+
+        /* --- Modal / Popup Styles --- */
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-overlay.show {
+            display: flex; /* Show when active */
+        }
+        
+        /* --- Withdraw Method Selection Modal --- */
+        .method-selection-modal {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--secondary-bg);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 1001;
+        }
+        .method-selection-modal.show {
+            transform: translateY(0);
+        }
+        .method-option {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+        .method-option:last-child {
+            border-bottom: none;
+        }
+        .method-option input[type="radio"] {
+            display: none;
+        }
+        .method-option .custom-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-secondary);
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .method-option input[type="radio"]:checked + .custom-radio {
+            border-color: var(--accent-blue);
+        }
+        .method-option input[type="radio"]:checked + .custom-radio::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-blue);
+            border-radius: 50%;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="avatar"></div>
+            <div class="user-info">
+                <div class="name"><i class="fas fa-check-circle verified-badge"></i></div>
+                <div class="balance" id="user-balance">ব্যালেন্স: 0.00 টাকা <i class="fas fa-coins balance-icon"></i></div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Home Screen -->
+            <div id="home" class="screen active">
+                <h1 class="title">Dashboard</h1>
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="value" id="daily-ads-watched">0/20</div>
+                        <div class="label">Daily Ads Watched</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value" id="total-referrals">0</div>
+                        <div class="label">Total Referrals</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>Refer & Earn More!</h2>
+                    <p>রেফার বোনাস পেতে নিচের লিঙ্কটি কপি করে আপনার বন্ধুদের কাছে শেয়ার করুন। প্রতি রেফারে আয় 20 টাকা।</p>
+                    <div class="referral-link-container" id="referralLink">https://t.me/BDEARNMONER_BOT</div>
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="copyReferralLink()"><i class="fas fa-copy"></i> Copy Referral Link</button>
+                        <button class="btn btn-secondary" onclick="shareReferralLink()"><i class="fas fa-share"></i> Share Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Support Screen -->
+            <div id="support" class="screen">
+                <h1 class="title">Support</h1>
+                <div class="card">
+                    <div class="icon play"><i class="fas fa-play-circle"></i></div>
+                    <h2>Tutorial Video</h2>
+                    <p>কিভাবে অ্যাপটি ব্যবহার করবেন - টিউটোরিয়াল দেখে নিন।</p>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="openTutorial()">Open Tutorial</button>
+                    <p class="reward-text" style="margin-top: 15px;">🎞️ ভিডিও দেখে সব কিছু বুঝে নিন</p>
+                </div>
+            </div>
+
+            <!-- Tasks Screen -->
+            <div id="tasks" class="screen">
+                <h1 class="title">Complete Tasks</h1>
+                <div class="card task-card">
+                    <div class="icon video"><i class="fas fa-video"></i></div>
+                    <h2>Rewarded Ad</h2>
+                    <p>বিজ্ঞাপন দেখে আয় করুন!</p>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="watchAd()">Watch Ad <i class="fas fa-play-circle"></i></button>
+                    <p class="reward-text">প্রতি বিজ্ঞাপনের জন্য 5 টাকা পুরস্কার।</p>
+                </div>
+                <div class="card task-card">
+                    <div class="icon telegram"><i class="fab fa-telegram-plane"></i></div>
+                    <h2>Join our Telegram Channel</h2>
+                    <p>চ্যানেলে জয়েন করুন, তারপর ফিরে এসে "Check & Claim" দিন।</p>
+                    <div class="button-group">
+                        <!-- START: TELEGRAM BUTTON MODIFIED -->
+                        <button class="btn btn-primary" onclick="window.open('https://t.me/bdearnmoneywithme', '_blank')">Open Channel</button>
+                        <!-- END: TELEGRAM BUTTON MODIFIED -->
+                        <button class="btn btn-primary" onclick="claimReward('telegram', 10)">Check & Claim</button>
+                    </div>
+                    <p class="reward-text">চ্যানেলে জয়েন করলে 10 টাকা পাবেন।</p>
+                </div>
+                 <div class="card task-card">
+                    <div class="icon youtube"><i class="fab fa-youtube"></i></div>
+                    <h2>Subscribe our YouTube</h2>
+                    <p>Open YouTube এ ক্লিক করুন, সাবস্ক্রাইব করুন, তারপর "Check & Claim" দিন।</p>
+                    <div class="button-group">
+                        <!-- START: YOUTUBE BUTTON MODIFIED -->
+                        <button class="btn btn-primary" onclick="window.open('https://youtube.com/@gwfoisal-100k?si=tLq1nK-1VYyJ28uP', '_blank')">Open YouTube</button>
+                        <!-- END: YOUTUBE BUTTON MODIFIED -->
+                        <button class="btn btn-primary" onclick="claimReward('youtube', 15)">Check & Claim</button>
+                    </div>
+                    <p class="reward-text">YouTube সাবস্ক্রাইব করলে 15 টাকা পাবেন।</p>
+                </div>
+            </div>
+
+            <!-- Withdraw Screen -->
+            <div id="withdraw" class="screen">
+                <h1 class="title">Withdraw (টাকা)</h1>
+                <p class="withdraw-notice">ন্যূনতম 3000 টাকা এবং কমপক্ষে 30 টি রেফারেল প্রয়োজন।</p>
+                <form onsubmit="event.preventDefault(); alert('Withdrawal request submitted!');">
+                    <div class="form-group">
+                        <label for="method">Method</label>
+                        <div id="method-select" class="select-field" onclick="showMethodSelection()">Bkash</div>
+                        <input type="hidden" id="method" name="method" value="Bkash">
+                    </div>
+                    <div class="form-group">
+                        <label for="account-number">Account Number</label>
+                        <input type="text" id="account-number" name="account-number" placeholder="01XXXXXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount (টাকা)</label>
+                        <input type="number" id="amount" name="amount" placeholder="3000">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Request</button>
+                </form>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-target="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-target="support">
+                <i class="fas fa-headset"></i>
+                <span>Support</span>
+            </button>
+            <button class="nav-item" data-target="tasks">
+                <i class="fas fa-tasks"></i>
+                <span>Tasks</span>
+            </button>
+            <button class="nav-item" data-target="withdraw">
+                <i class="fas fa-wallet"></i>
+                <span>Withdraw</span>
+            </button>
+        </nav>
+        
+        <!-- Withdraw Method Selection Modal -->
+        <div id="method-selection-overlay" class="modal-overlay" style="background: rgba(0,0,0,0.5);" onclick="closeMethodSelection()"></div>
+        <div id="method-selection-modal" class="method-selection-modal">
+            <div class="method-option" onclick="selectMethod('Bkash')">
+                <input type="radio" name="paymentMethod" id="bkash" value="Bkash" checked>
+                <span class="custom-radio"></span>
+                <label for="bkash">Bkash</label>
+            </div>
+            <div class="method-option" onclick="selectMethod('Nagad')">
+                <input type="radio" name="paymentMethod" id="nagad" value="Nagad">
+                <span class="custom-radio"></span>
+                <label for="nagad">Nagad</label>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Global state variables ---
+        let watchedAdsCount = 0;
+        let balance = 0.00;
+        const AD_REWARD = 5; // প্রতি বিজ্ঞাপনের জন্য পুরস্কার
+        const DAILY_AD_LIMIT = 20;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize stats from localStorage
+            initializeStats();
+            
+            // --- Navigation Logic ---
+            const navItems = document.querySelectorAll('.nav-item');
+            const screens = document.querySelectorAll('.screen');
+
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    screens.forEach(screen => screen.classList.remove('active'));
+
+                    item.classList.add('active');
+                    const targetScreen = document.getElementById(item.dataset.target);
+                    if (targetScreen) {
+                        targetScreen.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // --- Stats and UI Management ---
+        function initializeStats() {
+            watchedAdsCount = parseInt(localStorage.getItem('watchedAdsCount')) || 0;
+            balance = parseFloat(localStorage.getItem('balance')) || 0.00;
+            updateUI();
+        }
+
+        function updateUI() {
+            // Update dashboard stats
+            document.getElementById('daily-ads-watched').textContent = `${watchedAdsCount}/${DAILY_AD_LIMIT}`;
+            
+            // Update header balance
+            document.getElementById('user-balance').innerHTML = `ব্যালেন্স: ${balance.toFixed(2)} টাকা <i class="fas fa-coins balance-icon"></i>`;
+        }
+
+        // --- Ad Watching Logic ---
+        function watchAd() {
+            if (watchedAdsCount >= DAILY_AD_LIMIT) {
+                alert('আপনি আজকের জন্য আপনার সকল বিজ্ঞাপন দেখে ফেলেছেন।');
+                return;
+            }
+
+            // Check if the Monetag function is available
+            if (typeof show_9929528 === 'function') {
+                show_9929528().then(() => {
+                    // This block runs after the ad is successfully shown
+                    watchedAdsCount++;
+                    balance += AD_REWARD;
+
+                    // Save the new values to localStorage
+                    localStorage.setItem('watchedAdsCount', watchedAdsCount);
+                    localStorage.setItem('balance', balance.toFixed(2));
+
+                    // Update the UI to reflect changes
+                    updateUI();
+                    
+                    alert(`অভিনন্দন! আপনি ${AD_REWARD.toFixed(2)} টাকা পেয়েছেন।`);
+                }).catch(error => {
+                    console.error('Ad could not be shown:', error);
+                    alert('বিজ্ঞাপনটি দেখানো সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।');
+                });
+            } else {
+                alert('Ad loader is not available. Please disable your ad-blocker or check the script.');
+            }
+        }
+
+        // --- Referral Link Functions ---
+        function copyReferralLink() {
+            const linkText = document.getElementById('referralLink').innerText;
+            navigator.clipboard.writeText(linkText).then(() => {
+                alert('রেফারেল লিঙ্ক কপি করা হয়েছে!');
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+                alert('দুঃখিত, লিঙ্কটি কপি করা সম্ভব হয়নি।');
+            });
+        }
+        
+        function shareReferralLink() {
+            const linkText = document.getElementById('referralLink').innerText;
+            const shareData = {
+                title: 'BD Earn Money App',
+                text: 'আমার রেফারেল লিঙ্ক ব্যবহার করে জয়েন করুন এবং টাকা আয় করুন!',
+                url: linkText,
+            };
+
+            if (navigator.share) {
+                navigator.share(shareData).catch(err => console.error('Share failed:', err));
+            } else {
+                copyReferralLink();
+                alert('আপনার ব্রাউজার সরাসরি শেয়ার সাপোর্ট করে না। লিঙ্কটি আপনার জন্য কপি করা হয়েছে।');
+            }
+        }
+        
+        // --- Task and Support Functions ---
+        function openTutorial() {
+            window.open('https://youtube.com/@gwfoisal-100k?si=tLq1nK-1VYyJ28uP', '_blank');
+        }
+
+        function claimReward(taskName, rewardAmount) {
+            const claimStatusKey = `claimed_${taskName}`;
+            if (localStorage.getItem(claimStatusKey)) {
+                alert('আপনি ইতিমধ্যে এই পুরস্কারটি সংগ্রহ করেছেন।');
+                return;
+            }
+            
+            balance += rewardAmount;
+            localStorage.setItem('balance', balance.toFixed(2));
+            localStorage.setItem(claimStatusKey, 'true');
+            
+            updateUI();
+            alert(`অভিনন্দন! আপনি ${rewardAmount} টাকা পেয়েছেন।`);
+        }
+
+        // --- Withdraw Method Modal Logic ---
+        function showMethodSelection() {
+            document.getElementById('method-selection-overlay').classList.add('show');
+            document.getElementById('method-selection-modal').classList.add('show');
+        }
+
+        function closeMethodSelection() {
+            document.getElementById('method-selection-overlay').classList.remove('show');
+            document.getElementById('method-selection-modal').classList.remove('show');
+        }
+
+        function selectMethod(methodName) {
+            document.getElementById('method-select').textContent = methodName;
+            document.getElementById('method').value = methodName;
+            document.getElementById(methodName.toLowerCase()).checked = true;
+            closeMethodSelection();
+        }
+
+    </script>
+</body>
+</html>
